@@ -14,6 +14,7 @@ import org.aspectj.lang.annotation.Before;
 import org.aspectj.lang.annotation.Pointcut;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.stereotype.Component;
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
@@ -21,6 +22,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 @Aspect
 @Component
+//@ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
 public class LogAspect {
     public LogAspect() {
         System.out.println("Common LogAspect");
@@ -31,7 +33,7 @@ public class LogAspect {
     /**
      * 定义一个切点
      */
-    @Pointcut("execution(public * com.jiawa.train..*.*(..))")
+    @Pointcut("execution(public * com.jiawa..*Controller.*(..))")
 //    @Pointcut("execution(public * com.jiawa..*Controller.*(..))")
     public void controllerPointcut() {
     }
