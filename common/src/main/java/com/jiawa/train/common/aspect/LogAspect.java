@@ -31,7 +31,8 @@ public class LogAspect {
     /**
      * 定义一个切点
      */
-    @Pointcut("execution(public * com.jiawa..*Controller.*(..))")
+    @Pointcut("execution(public * com.jiawa.train..*.*(..))")
+//    @Pointcut("execution(public * com.jiawa..*Controller.*(..))")
     public void controllerPointcut() {
     }
 
@@ -40,6 +41,10 @@ public class LogAspect {
 
         // 开始打印请求日志
         ServletRequestAttributes attributes = (ServletRequestAttributes) RequestContextHolder.getRequestAttributes();
+        if (attributes == null) {
+            LOG.warn("无请求上下文");
+            return;
+        }
         HttpServletRequest request = attributes.getRequest();
         Signature signature = joinPoint.getSignature();
         String name = signature.getName();
