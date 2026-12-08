@@ -15,4 +15,6 @@ public class BusinessException extends RuntimeException{
     public BusinessException(BusinessExceptionEnum e) {
         this.e = e;
     }
+    @Override
+    public Throwable fillInStackTrace(){return this;}
 }
