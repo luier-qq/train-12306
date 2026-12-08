@@ -1,8 +1,11 @@
 package com.jiawa.train.member.controller;
 
+import com.jiawa.train.common.resp.CommonResp;
+import com.jiawa.train.member.req.MemberRegisterReq;
 import com.jiawa.train.member.service.MemberService;
 import jakarta.annotation.Resource;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -14,7 +17,19 @@ public class MemberController {
     private MemberService memberService;
 
     @GetMapping("/count")
-    public int count(){
-        return memberService.count();
+    public CommonResp<Integer> count(){
+        int count= memberService.count();
+//        CommonResp<Integer> commonResp = new CommonResp<>();
+//        commonResp.setContent(count);
+        return new CommonResp<>(count);
+
+    }
+    @PostMapping("/register")
+    public CommonResp<Long> register(MemberRegisterReq req){
+        long register = memberService.register(req);
+//        CommonResp<Long> commonResp = new CommonResp<>();
+//        commonResp.setContent(register);
+//        return commonResp;
+        return new CommonResp<>(register);
     }
 }
