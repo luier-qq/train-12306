@@ -1,5 +1,6 @@
 package com.jiawa.train.member.config;
 
+import org.mybatis.spring.annotation.MapperScan;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.SpringApplication;
@@ -11,6 +12,7 @@ import org.springframework.stereotype.Component;
 
 @SpringBootApplication
 @ComponentScan(basePackages = "com.jiawa.train")
+@MapperScan("com.jiawa.train.member.mapper")
 @EnableAspectJAutoProxy(proxyTargetClass = true)
 public class MemberApplication {
 
