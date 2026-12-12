@@ -1,17 +1,17 @@
 import { createStore } from 'vuex'
 
+const MEMBER = "MEMBER";
+
 export default createStore({
   state: {
-    // 👇 核心：定义 member 对象，给个空对象作为初始值
-    member: {}
+    member: window.SessionStorage.get(MEMBER) || {}
   },
   getters: {
   },
   mutations: {
-    // 👇 核心：定义 setMember 方法，用来保存登录信息
-    setMember(state, _member) {
-      console.log('存储会员信息：', _member);
+    setMember (state, _member) {
       state.member = _member;
+      window.SessionStorage.set(MEMBER, _member);
     }
   },
   actions: {
