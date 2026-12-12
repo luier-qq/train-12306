@@ -54,6 +54,7 @@ export default defineComponent({
       code: '',
     });
 
+
     const sendCode = () => {
       axios.post("/member/member/send-code", {
         mobile: loginForm.mobile
